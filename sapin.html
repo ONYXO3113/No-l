@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le sapin</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Garamond, "Times New Roman", serif;
+      font-size: 1.15rem;
+      background: #1f4d36;
+      color: #1f3a2b;
+      text-align: center;
+    }
+
+    .page {
+      max-width: 760px;
+      margin: 30px auto;
+      padding: 40px 30px;
+      background: #f6f1e6;
+      border: 8px solid #8e1f1f;
+      outline: 2px solid #c2a14d;
+      outline-offset: -16px;
+    }
+
+    h1 { font-size: 3rem; font-weight: normal; color: #8e1f1f; }
+
+    /* Le sapin */
+    .sapin {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 420px;
+      min-height: 300px;
+      margin: 30px auto 0;
+    }
+
+    .sapin img { display: block; width: 100%; }
+
+    /* Boules : --x = position horizontale, --y = position verticale */
+    .boule {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: 7%;
+      aspect-ratio: 1;
+      margin-left: -3.5%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fff 0 6%, var(--c) 40%, #2b0a0a 115%);
+      transform-origin: 50% -40%;
+      animation: balancer 3s ease-in-out infinite alternate, briller 2s ease-in-out infinite alternate;
+      /* la chute, avec un petit rebond */
+      transition: top 0.9s cubic-bezier(0.5, 0, 0.75, 0.4);
+    }
+
+    .boule.tombee { animation: none; }
+
+    /* Petite attache dorée */
+    .boule::before {
+      content: "";
+      position: absolute;
+      top: -18%;
+      left: 38%;
+      width: 24%;
+      height: 24%;
+      background: #c2a14d;
+    }
+
+    .rouge  { --c: #b3252a; }
+    .or     { --c: #d4af37; }
+    .argent { --c: #b8c0c8; }
+
+    .boule:nth-of-type(even) { animation-delay: -1.5s, -1s; }
+    .boule:nth-of-type(3n)   { animation-duration: 3.8s, 2.6s; }
+
+    @keyframes balancer {
+      from { transform: rotate(-9deg); }
+      to   { transform: rotate(9deg); }
+    }
+
+    @keyframes briller {
+      from { filter: brightness(0.9); }
+      to   { filter: brightness(1.35) drop-shadow(0 0 6px #ffe9a8); }
+    }
+
+    /* Bougies et cadeaux sous le sapin */
+    .sol {
+      border-bottom: 3px double #c2a14d;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 3%;
+      padding-top: 30px;
+    }
+
+    .bougie {
+      position: relative;
+      width: 18px;
+      height: 70px;
+      background: linear-gradient(90deg, #d9cfb8, #fffaf0, #d9cfb8);
+      border: 1px solid #c2a14d;
+    }
+
+    .bougie.petite { height: 50px; }
+
+    .flamme {
+      position: absolute;
+      bottom: 100%;
+      left: 1px;
+      width: 14px;
+      height: 24px;
+      margin-bottom: 3px;
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      background: radial-gradient(ellipse at 50% 75%, #fff6c2 20%, #ffb52e 55%, #e2571b);
+      box-shadow: 0 0 18px 6px rgba(255, 180, 50, 0.55);
+      transform-origin: bottom;
+      animation: vaciller 0.7s ease-in-out infinite alternate;
+    }
+
+    .bougie.petite .flamme { animation-duration: 0.5s; }
+
+    @keyframes vaciller {
+      from { transform: scale(1) rotate(-4deg); }
+      to   { transform: scale(0.9, 1.15) rotate(4deg); }
+    }
+
+    .cadeau {
+      position: relative;
+      width: var(--l);
+      height: var(--h);
+      background: var(--c);
+      animation: sauter 3s ease-in-out infinite;
+      animation-delay: var(--d, 0s);
+    }
+
+    /* Ruban */
+    .cadeau::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(#e0c36a, #e0c36a) center / 12px 100% no-repeat,
+        linear-gradient(#e0c36a, #e0c36a) center / 100% 12px no-repeat;
+    }
+
+    /* Noeud */
+    .cadeau::after {
+      content: "";
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      width: 36px;
+      height: 16px;
+      margin-left: -18px;
+      background:
+        radial-gradient(ellipse, transparent 30%, #c2a14d 35% 68%, transparent 72%) left / 50% 100% no-repeat,
+        radial-gradient(ellipse, transparent 30%, #c2a14d 35% 68%, transparent 72%) right / 50% 100% no-repeat;
+    }
+
+    @keyframes sauter {
+      0%, 75%, 100% { transform: translateY(0); }
+      85%           { transform: translateY(-10px); }
+    }
+
+    .retour {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 10px 24px;
+      background: #8e1f1f;
+      border: 2px solid #c2a14d;
+      color: #f6f1e6;
+      text-decoration: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+    /* Photos qui s'ouvrent au clic */
+    .cadeau, .boule { cursor: pointer; }
+
+    #fenetre {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(20, 50, 35, 0.95);
+      cursor: pointer;
+    }
+
+    #fenetre p { font-size: 2.5rem; color: #e0c36a; margin-bottom: 20px; }
+
+    #fenetre img { width: min(90vw, 600px); height: 65vh; object-fit: contain; }
+  </style>
+</head>
+<body>
+
+
+  <div class="page">
+    <h1>Le sapin de Noël</h1>
+
+    <div class="sapin">
+      <img src="sapin.png" alt="Sapin de Noël">
+
+      <span class="boule rouge" style="--x:50%; --y:18%"></span>
+      <span class="boule or" style="--x:43%; --y:30%"></span>
+      <span class="boule argent" style="--x:58%; --y:35%"></span>
+      <span class="boule rouge" style="--x:36%; --y:47%"></span>
+      <span class="boule or" style="--x:54%; --y:50%"></span>
+      <span class="boule rouge" style="--x:66%; --y:56%"></span>
+      <span class="boule argent" style="--x:30%; --y:65%"></span>
+      <span class="boule rouge" style="--x:46%; --y:68%"></span>
+      <span class="boule or" style="--x:70%; --y:72%"></span>
+    </div>
+
+    <div class="sol">
+      <div class="bougie petite"><span class="flamme"></span></div>
+      <div class="cadeau" style="--l:70px; --h:55px; --c:#8e1f1f"></div>
+      <div class="bougie"><span class="flamme"></span></div>
+      <div class="cadeau" style="--l:90px; --h:75px; --c:#1f4d36; --d:0.6s"></div>
+      <div class="bougie"><span class="flamme"></span></div>
+      <div class="cadeau" style="--l:60px; --h:45px; --c:#2f4a73; --d:1.2s"></div>
+      <div class="bougie petite"><span class="flamme"></span></div>
+    </div>
+
+    <a class="retour" href="index.html">Retour à l'accueil</a>
+  </div>
+
+  <div id="fenetre">
+    <p id="texte"></p>
+    <img id="photo" src="" alt="">
+  </div>
+<audio id="musique" src="noel.mp3" loop controls style="position:fixed; bottom:10px; left:10px; z-index:20"></audio>
+<script src="noel.js"></script>
+
+  <script>
+
+      document.addEventListener("click", function () {
+    document.getElementById("musique").play();
+  }, { once: true });
+
+    const fenetre = document.getElementById("fenetre");
+    const texte = document.getElementById("texte");
+    const photo = document.getElementById("photo");
+
+    function ouvrir(message, image) {
+      texte.textContent = message;
+      photo.src = image;
+      fenetre.style.display = "flex";
+    }
+
+   
+    document.querySelectorAll(".cadeau").forEach(function (cadeau, i) {
+      cadeau.addEventListener("click", function () {
+        ouvrir("tient cadeau bg profite de ton Noël", "cadeau" + (i + 1) + ".jpg");
+      });
+    });
+
+   
+    const sapin = document.querySelector(".sapin");
+    const sol = document.querySelector(".sol");
+
+    document.querySelectorAll(".boule").forEach(function (boule) {
+      boule.addEventListener("click", function () {
+        if (boule.classList.contains("tombee")) return;
+        boule.classList.add("tombee");
+
+        
+        const bas = sol.getBoundingClientRect().bottom - sapin.getBoundingClientRect().top;
+        boule.style.top = (bas - boule.offsetHeight) + "px";
+
+        setTimeout(function () {
+          ouvrir("Ooooooh, zut de flûte ,fais attention !", "chat_enerve.jpg");
+        }, 1200);
+      });
+    });
+
+   
+    fenetre.addEventListener("click", function () {
+      fenetre.style.display = "none";
+    });
+  </script>
+
+</body>
+</html>

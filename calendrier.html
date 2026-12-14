@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendrier de l'Avent des chats</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Garamond, "Times New Roman", serif;
+      font-size: 1.15rem;
+      background: #1f4d36;
+      color: #1f3a2b;
+      text-align: center;
+    }
+
+    .page {
+      max-width: 760px;
+      margin: 30px auto;
+      padding: 40px 30px;
+      background: #f6f1e6;
+      border: 8px solid #8e1f1f;
+      outline: 2px solid #c2a14d;
+      outline-offset: -16px;
+    }
+
+    h1 { font-size: 2.6rem; font-weight: normal; color: #8e1f1f; }
+
+    .calendrier {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .boite {
+      position: relative;
+      aspect-ratio: 1;
+      border: 0;
+      background: none;
+      cursor: pointer;
+      perspective: 600px;
+      font: inherit;
+    }
+
+    
+    .surprise {
+      position: absolute;
+      inset: 0;
+      border: 2px solid #c2a14d;
+      background: #fffaf0;
+      overflow: hidden;
+    }
+
+    .surprise img { width: 100%; height: 100%; object-fit: cover; }
+
+   
+    .couvercle {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: #f6f1e6;
+      background: #8e1f1f;
+      border: 2px solid #c2a14d;
+      box-shadow: inset 0 0 0 5px #8e1f1f, inset 0 0 0 6px #c2a14d;
+      transform-origin: left;
+      transition: transform 0.7s, opacity 0.7s;
+      backface-visibility: hidden;
+    }
+
+    .boite:nth-child(even) .couvercle { background: #2f6b4a; box-shadow: inset 0 0 0 5px #2f6b4a, inset 0 0 0 6px #c2a14d; }
+
+    .boite:hover .couvercle { transform: rotateY(-20deg); }
+
+    .boite.ouverte .couvercle {
+      transform: rotateY(-120deg);
+      opacity: 0;
+    }
+
+    .retour {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 10px 24px;
+      background: #8e1f1f;
+      border: 2px solid #c2a14d;
+      color: #f6f1e6;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page">
+    <h1>Ta  dose de chat de nowel journalière</h1>
+    <p>Cliquez sur une boîte pour découvrir ton chat du jour</p>
+
+    <div class="calendrier" id="calendrier"></div>
+
+    <a class="retour" href="index.html">Retour à l'accueil</a>
+  </div>
+<audio id="musique" src="noel.mp3" loop controls style="position:fixed; bottom:10px; left:10px; z-index:20"></audio>
+<script src="noel.js"></script>
+  <script>
+      document.addEventListener("click", function () {
+    document.getElementById("musique").play();
+  }, { once: true });
+    const jours = [7, 19, 2, 14, 23, 5, 11, 16, 1, 21, 9, 24,
+                   4, 18, 13, 6, 22, 10, 3, 17, 8, 20, 15, 12];
+    const calendrier = document.getElementById("calendrier");
+
+    jours.forEach(function (jour) {
+      const boite = document.createElement("button");
+      boite.className = "boite";
+      boite.setAttribute("aria-label", "Boîte " + jour);
+
+      
+      boite.innerHTML =
+        '<span class="surprise"><img src="chat' + jour + '.jpeg" alt="" onerror="this.style.display=\'none\'"></span>' +
+        '<span class="couvercle">' + jour + '</span>';
+
+      // Un clic ouvre la boîte, un autre la referme
+      boite.addEventListener("click", function () {
+        boite.classList.toggle("ouverte");
+      });
+
+      calendrier.appendChild(boite);
+    });
+  </script>
+
+
+</body>
+</html>

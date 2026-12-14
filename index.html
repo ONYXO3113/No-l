@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Noël</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="page">
+    <h1>Joyeux Noël</h1>
+    <hr class="separateur">
+
+    <!-- IMAGE 1 : bannière -->
+    <div class="image banniere"><img src="noel.jpeg"></div>
+
+    <p>Bienvenue dans se site exceptionnelement exceptionnel </p>
+
+    <nav class="liens">
+      <a href="calendrier.html">
+        
+        <div class="image"><img src="calendrier.jpeg"></div>
+        <h2>calendrier de l'avent</h2>
+      </a>
+
+      <a href="sapin.html">
+        
+        <div class="image"><img src="sapin.jpeg"></div>
+        <h2>sapin</h2>
+      </a>
+    </nav>
+
+    <footer>Noyeux Joel</footer>
+  </div>
+  <audio id="musique" src="noel.mp3" loop controls style="position:fixed; bottom:10px; left:10px; z-index:20"></audio>
+  <script src="noel.js"></script>
+<script>
+      document.addEventListener("click", function () {
+    document.getElementById("musique").play();
+  }, { once: true });
+</script>
+</body>
+</html>
